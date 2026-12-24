@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="紅色音樂盒上的聖誕老人與森林小動物，標題「2026年末祝福」">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎁%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2Q50 50 98 50Q50 50 50 98Q50 50 2 50Q50 50 50 2Z' fill='%23E8B85C'/%3E%3C/svg%3E">
 <meta name="claude:search" content="一張名為「2026年末祝福・歲末微光・溫柔的祝願」的互動賀卡：開頭是會轉的音樂盒，上發條後齒輪轉動、森林小動物繞著聖誕老人轉圈並出現祝福；接著可以真的抽塔羅牌。按下洗牌後，十二張酒紅色牌背的牌會洗牌並展開成扇形，點選一張就會飛到中央翻開，牌面是金框深藍底的插畫（提燈、星星、爐火、雪花、熱可可等）和一句祝福。翻開後還能再翻到背面，看到可以自己編寫的信。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +64,7 @@ header p{margin:8px 0 0;font-size:15px;color:#e8b85cc8;letter-spacing:.2em;paddi
 .tiny{position:absolute;top:0;right:12px;min-height:44px;padding:8px 14px;font-size:13px;letter-spacing:.1em;background:transparent;color:#e8b85cc8;box-shadow:none}
 .skip{background:transparent;box-shadow:none;color:#e8b85c99;font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:4px}
 .ctl.ictl{padding:0;gap:48px}
+.hint small{display:block;margin-top:6px;font-size:13px;letter-spacing:.12em;color:#e8b85c99}
 .ctl.ictl .btns{margin:0}
 </style>
 <section id="intro" aria-label="音樂盒">
@@ -126,7 +127,7 @@ header p{margin:8px 0 0;font-size:15px;color:#e8b85cc8;letter-spacing:.2em;paddi
 </svg>
 <div class="imsg" id="imsg"><b>歲末微光，予你一份祝願。</b><span>在這一年即將輕輕翻頁的時候，<br>願你暫時放下手邊的忙碌，<br>為自己留下一小段安靜的時光。</span><span>這裡藏著十二份來自冬日的祝福。</span><span>跟隨此刻的心意，選擇一張牌吧。</span><i>A little winter magic, meant for you.</i></div>
 <div class="ctl ictl">
-<p class="hint" id="ihint">轉動發條，聽它為你唱一首歌</p>
+<p class="hint" id="ihint">轉動發條，聽它為你唱一首歌<small>♪ 建議開啟聲音</small></p>
 <div class="btns"><button id="wind" type="button">上發條</button><button id="toDraw" type="button" hidden>抽一張祝福</button></div>
 <button class="skip" id="skip" type="button">直接抽牌</button>
 </div>
@@ -179,12 +180,16 @@ button{font:600 15px "Noto Serif TC",serif;letter-spacing:.14em;padding:12px 26p
 button:hover{transform:translateY(-1px)}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .ghost{background:transparent;color:#f3d48e;box-shadow:inset 0 0 0 1.5px #e8b85c99}
+.shot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:#070f1df2}
+.shot img{max-width:100%;max-height:72dvh;border-radius:12px;box-shadow:0 0 0 1px #e8b85c55}
+.shot p{margin:0;font-size:15px;letter-spacing:.12em;color:#f3d48e}
 </style>
 <div class="ctl" id="mainctl" hidden>
 <p class="hint" id="hint">準備好了，就洗牌吧</p>
 <div class="btns">
 <button id="go" type="button">洗牌，抽一張</button>
 <button id="turn" type="button" class="ghost" hidden>看背面的話</button>
+<button id="save" type="button" class="ghost" hidden>收藏這張牌</button>
 <button id="again" type="button" hidden>再抽一次</button>
 </div>
 </div>
@@ -208,7 +213,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 <textarea id="msg" readonly tabindex="-1" aria-label="想說的話">
 
 謝謝你今年的陪伴，
-不論你抽中那一張卡牌，
+不論你抽中哪一張卡牌，
 每一張都是我對你的祝福，
 願2027的你，
 忙得有意義，
@@ -363,18 +368,55 @@ function choose(i){
   place();hint.textContent='';
   setTimeout(()=>{el.classList.add('open');el.setAttribute('aria-label',`${c.zh}：${c.m.join('')}${c.b.join('')}`)},650);
   setTimeout(()=>{el.querySelector('.bk').appendChild(ltr);el.classList.add('chosen')},1150);
-  setTimeout(()=>{hint.textContent=`${NUM[order[i]]} · ${c.zh}`;turnB.hidden=again.hidden=false;turnB.textContent='看背面的話';busy=false},1700);
+  setTimeout(()=>{hint.textContent=`${NUM[order[i]]} · ${c.zh}`;turnB.hidden=again.hidden=saveB.hidden=false;turnB.textContent='看背面的話';busy=false;saved=render(c,order[i]);saved.catch(()=>{})},1700);
 }
 
 turnB.addEventListener('click',()=>{const el=els[pick];if(!el)return;const on=el.classList.toggle('letter');turnB.textContent=on?'翻回牌面':'看背面的話'});
 again.addEventListener('click',async()=>{
-  if(busy)return;busy=true;turnB.hidden=again.hidden=true;hint.classList.remove('end');hint.textContent='';
+  if(busy)return;busy=true;turnB.hidden=again.hidden=saveB.hidden=true;saved=null;hint.classList.remove('end');hint.textContent='';
   tb.classList.add('fade');await wait(480);
   tb.classList.add('still');
   els.forEach(e=>e.classList.remove('open','letter','chosen','gone'));
   stash.appendChild(ltr);state='deck';pick=-1;place();void tb.offsetWidth;
   tb.classList.remove('still');tb.classList.remove('fade');await wait(500);
   busy=false;shuffle();
+});
+// ---------- save card ----------
+const saveB=document.getElementById('save'),DEFS=document.querySelector('body>svg defs').outerHTML;
+let saved=null;
+const sw=(x,t,sp)=>[...t].reduce((a,k)=>a+x.measureText(k).width+sp,0);
+const sd=(x,t,p,y,sp)=>{for(const k of t){x.fillText(k,p,y);p+=x.measureText(k).width+sp}};
+async function render(c,i){
+  const F={n:'700 36px Cinzel',z:'600 23px "Noto Serif TC"',e:`700 ${c.en.length>12?19:21}px Cinzel`,m:'500 23.8px "Noto Serif TC"',b:'600 26.6px "Noto Serif TC"',i:'italic 500 25.2px "Cormorant Garamond"'};
+  await Promise.all([[F.n,NUM[i]],[F.z,c.zh],[F.e,'· '+c.en],[F.m,c.m.join('')],[F.b,c.b.join('')],[F.i,c.e]].map(([f,t])=>document.fonts.load(f,t)));
+  let s=face(c,i);s=s.slice(0,s.indexOf('</svg>')).replace(/<text[\s\S]*?<\/text>/g,'').replace('<svg viewBox="0 0 700 1200" aria-hidden="true">','<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2400" viewBox="0 0 700 1200">'+DEFS)+'</svg>';
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await img.decode();
+  const cv=document.createElement('canvas');cv.width=1400;cv.height=2400;const x=cv.getContext('2d');x.scale(2,2);x.drawImage(img,0,0,700,1200);
+  const g=x.createLinearGradient(0,0,700,1200);[[0,'#fbe3a6'],[.4,'#E8B85C'],[.7,'#c08a33'],[1,'#f1d08a']].forEach(([o,k])=>g.addColorStop(o,k));
+  x.textBaseline='alphabetic';x.textAlign='left';
+  x.font=F.n;x.fillStyle=g;sd(x,NUM[i],350-sw(x,NUM[i],4)/2,104,4);
+  x.font=F.z;const wz=sw(x,c.zh,4);x.font=F.e;const en='· '+c.en,we=sw(x,en,2);let p=350-(wz+10+we)/2;
+  x.fillStyle='#fbe7b4';x.font=F.z;sd(x,c.zh,p,624,4);x.font=F.e;sd(x,en,p+wz+10,624,2);
+  const gap=25.2,rows=[...c.m.map(t=>[F.m,'#f6ead2c4',t,23.8*1.85]),[0,0,0,1,gap],...c.b.map((t,j)=>[F.b,'#f8e0a4',t,26.6*1.85,j?0:gap]),[F.i,'#e8b85cd0',c.e,25.2*1.35,gap]];
+  let y=660+(486-rows.reduce((a,r)=>a+r[3]+(r[4]||0),0))/2;x.textAlign='center';x.textBaseline='middle';
+  for(const [f,col,t,h,pre] of rows){y+=pre||0;
+    if(f){x.font=f;x.fillStyle=col;x.fillText(t,350,y+h/2)}
+    else{const l=x.createLinearGradient(266,0,434,0);l.addColorStop(0,'#E8B85C00');l.addColorStop(.5,'#E8B85C');l.addColorStop(1,'#E8B85C00');x.fillStyle=l;x.fillRect(266,y,168,1.4)}
+    y+=h}
+  const blob=await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(),'image/png'));
+  return {blob,url:cv.toDataURL('image/png')};
+}
+function showShot(url){
+  const o=document.createElement('div');o.className='shot';o.setAttribute('role','dialog');o.setAttribute('aria-label','收藏這張牌');
+  o.innerHTML=`<img alt="抽到的祝福牌" src="${url}"><p>長按圖片，即可儲存到相簿</p><button type="button" class="ghost">關閉</button>`;
+  o.querySelector('button').addEventListener('click',()=>o.remove());document.body.appendChild(o);o.querySelector('button').focus();
+}
+saveB.addEventListener('click',async()=>{
+  if(!saved)return;let r;try{r=await saved}catch(e){hint.textContent='圖片產生失敗，請改用截圖';return}
+  const name=`winter-blessing-${NUM[order[pick]]}.png`,file=new File([r.blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+  if(matchMedia('(pointer:coarse)').matches)return showShot(r.url);
+  const a=document.createElement('a');a.href=r.url;a.download=name;document.body.appendChild(a);a.click();a.remove();
 });
 go.addEventListener('click',start);
 document.getElementById('note').addEventListener('submit',e=>e.preventDefault());
