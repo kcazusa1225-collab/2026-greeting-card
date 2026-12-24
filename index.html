@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年末祝福</title>
+<meta name="claude:search" content="一張名為「2026年末祝福・歲末微光・溫柔的祝願」的互動賀卡：開頭是會轉的音樂盒，上發條後齒輪轉動、森林小動物繞著聖誕老人轉圈並出現祝福；接著可以真的抽塔羅牌。按下洗牌後，十二張酒紅色牌背的牌會洗牌並展開成扇形，點選一張就會飛到中央翻開，牌面是金框深藍底的插畫（提燈、星星、爐火、雪花、熱可可等）和一句祝福。翻開後還能再翻到背面，看到可以自己編寫的信。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#E8B85C;--red:#B8322B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse 90% 70% at 50% 42%,#1d3b60 0,#0f2038 55%,#070f1d 100%);color:#f6ead2;font-family:"Noto Serif TC",serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center}
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.c.open .fr{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="700" y2="1200"><stop offset="0" stop-color="#fbe3a6"/><stop offset=".4" stop-color="#E8B85C"/><stop offset=".7" stop-color="#c08a33"/><stop offset="1" stop-color="#f1d08a"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset=".5" stop-color="#E8B85C" stop-opacity=".14"/><stop offset="1" stop-color="#E8B85C" stop-opacity="0"/></radialGradient>
+<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081327"/><stop offset=".65" stop-color="#0e2142"/><stop offset="1" stop-color="#16305a"/></linearGradient>
+<pattern id="lat" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 0L34 17L17 34L0 17Z" fill="none" stroke="#0c1c38" stroke-opacity=".6"/><circle cx="17" cy="17" r="1.3" fill="#E8B85C" fill-opacity=".18"/></pattern>
+<pattern id="latB" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M15 0L30 15L15 30L0 15Z" fill="none" stroke="#3a0c12" stroke-opacity=".7"/><circle cx="15" cy="15" r="1.4" fill="#E8B85C" fill-opacity=".25"/></pattern>
+<clipPath id="wc"><path d="M150 570V350A200 200 0 0 1 550 350V570Z"/></clipPath>
+</defs>
+</svg>
+
+<style>
+header{position:relative;text-align:center;padding:22px 16px 4px}
+h1{margin:0;font-weight:600;font-size:clamp(22px,6vw,30px);line-height:1.2;letter-spacing:.2em;padding-left:.2em;color:#f8e0a4;text-shadow:0 0 18px #e8b85c55}
+header p{margin:8px 0 0;font-size:15px;color:#e8b85cc8;letter-spacing:.2em;padding-left:.2em}
+</style>
+<header><h1>2026年末祝福</h1><p>歲末微光・溫柔的祝願</p></header>
+
+<style>
+#intro{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;max-width:640px;min-height:calc(100dvh - 110px);padding:40px 24px 36px;transition:opacity .5s,transform .5s}
+#intro.out{opacity:0;transform:translateY(16px)}
+#box{width:min(78vw,430px);max-height:42dvh;margin-bottom:44px;height:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.imsg{display:none;text-align:center;margin:6px 0 10px}
+.imsg.on{display:block;animation:imsgIn 1.6s ease-out both}
+@keyframes imsgIn{from{opacity:0;filter:blur(6px);transform:translateY(8px)}}
+.imsg b{display:block;font-weight:600;font-size:clamp(20px,5.4vw,26px);letter-spacing:.12em;padding-left:.12em;color:#f8e0a4;text-shadow:0 0 18px #e8b85c88}
+.imsg span{display:block;margin-top:14px;font-size:16px;line-height:1.9;letter-spacing:.08em;color:#f6ead2d8}
+.imsg i{display:block;margin-top:14px;font:italic 500 18px "Cormorant Garamond",serif;color:#e8b85cc8}
+.hint.end{font-size:15.5px;line-height:1.9;letter-spacing:.1em;color:#f8e0a4;animation:endIn 1.6s ease-out both}
+@keyframes endIn{from{opacity:0;filter:blur(6px)}}
+.tiny{position:absolute;top:0;right:12px;min-height:44px;padding:8px 14px;font-size:13px;letter-spacing:.1em;background:transparent;color:#e8b85cc8;box-shadow:none}
+.skip{background:transparent;box-shadow:none;color:#e8b85c99;font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:4px}
+.ctl.ictl{padding:0;gap:48px}
+.ctl.ictl .btns{margin:0}
+</style>
+<section id="intro" aria-label="音樂盒">
+<button class="tiny" id="snd" type="button" aria-pressed="true">聲音：開</button>
+<svg id="box" viewBox="0 0 600 540" role="img" aria-label="一個打開的木製音樂盒，聖誕老人站在中間，森林小動物繞著他轉圈，前方玻璃窗裡看得到齒輪和發條滾筒">
+<defs>
+<linearGradient id="bxF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94283a"/><stop offset=".18" stop-color="#7a1d2b"/><stop offset=".55" stop-color="#5e1520"/><stop offset="1" stop-color="#3e0c14"/></linearGradient>
+<linearGradient id="bxS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".1"/><stop offset=".32" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="bxT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1d2b"/><stop offset="1" stop-color="#a8333f"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1019"/><stop offset="1" stop-color="#6e1a26"/></linearGradient>
+<radialGradient id="mir" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#5f7fb0"/><stop offset=".45" stop-color="#233c68"/><stop offset="1" stop-color="#14264a"/></radialGradient>
+<linearGradient id="drm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5a3a"/><stop offset=".35" stop-color="#f6e2a8"/><stop offset=".55" stop-color="#d9b462"/><stop offset="1" stop-color="#5a4626"/></linearGradient>
+<linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eef2"/><stop offset="1" stop-color="#8d98a4"/></linearGradient>
+<radialGradient id="snw" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe6ee"/></radialGradient>
+<pattern id="vel" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#173f31"/><path d="M12 0L24 12L12 24L0 12Z" fill="none" stroke="#0e2a20" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="#E8B85C" fill-opacity=".55"/></pattern>
+<clipPath id="gwin"><path d="M186 432V346Q186 294 238 294H362Q414 294 414 346V432Z"/></clipPath>
+</defs>
+<ellipse cx="300" cy="496" rx="260" ry="24" fill="#000" opacity=".5"/>
+<path d="M114 238L140 60H460L486 238Z" fill="url(#lid)" stroke="url(#g)" stroke-width="3"/>
+<path d="M132 226L154 76H446L468 226Z" fill="url(#vel)" stroke="#E8B85C" stroke-opacity=".5"/>
+<circle id="halo" cx="300" cy="150" r="140" fill="url(#gl)" opacity="0"/>
+<ellipse cx="300" cy="150" rx="96" ry="64" fill="none" stroke="url(#g)" stroke-width="9" stroke-dasharray="0.1 13" stroke-linecap="round"/>
+<ellipse cx="300" cy="150" rx="86" ry="56" fill="url(#mir)" stroke="url(#g)" stroke-width="5"/>
+<ellipse cx="300" cy="150" rx="78" ry="49" fill="none" stroke="#fbe3a6" stroke-opacity=".5"/>
+<path d="M250 118Q262 104 284 100" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+<path d="M300 86l7 8-7 8-7-8zM300 198l7 8-7 8-7-8z" fill="url(#g)"/>
+<g id="gar"></g>
+<path d="M86 264L116 232H484L514 264Z" fill="url(#bxT)" stroke="url(#g)" stroke-width="2.5"/>
+<rect x="160" y="228" width="26" height="10" rx="2" fill="url(#g)"/><rect x="414" y="228" width="26" height="10" rx="2" fill="url(#g)"/>
+<rect x="86" y="262" width="428" height="210" rx="6" fill="url(#bxF)" stroke="url(#g)" stroke-width="3"/>
+<rect x="86" y="262" width="428" height="210" rx="6" fill="url(#bxS)"/>
+<path d="M98 271H502M98 463H502" stroke="url(#g)" stroke-width="4.5" stroke-dasharray="0.1 9" stroke-linecap="round"/>
+<rect x="104" y="282" width="392" height="170" rx="12" fill="#00000030" stroke="url(#g)" stroke-width="1.6"/>
+<rect x="110" y="288" width="380" height="158" rx="9" fill="none" stroke="#E8B85C" stroke-opacity=".35"/>
+<g transform="translate(118 296)"><path d="M0 0c22 0 34 10 34 28c0 11-9 17-17 13c-8-4-5-15 4-13M0 0c0 22 10 34 28 34c11 0 17-9 13-17c-4-8-15-5-13 4" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round"/><circle r="3.5" fill="url(#g)"/></g><g transform="translate(482 296) scale(-1 1)"><path d="M0 0c22 0 34 10 34 28c0 11-9 17-17 13c-8-4-5-15 4-13M0 0c0 22 10 34 28 34c11 0 17-9 13-17c-4-8-15-5-13 4" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round"/><circle r="3.5" fill="url(#g)"/></g>
+<g transform="translate(118 438) scale(1 -1)"><path d="M0 0c22 0 34 10 34 28c0 11-9 17-17 13c-8-4-5-15 4-13M0 0c0 22 10 34 28 34c11 0 17-9 13-17c-4-8-15-5-13 4" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round"/><circle r="3.5" fill="url(#g)"/></g><g transform="translate(482 438) scale(-1 -1)"><path d="M0 0c22 0 34 10 34 28c0 11-9 17-17 13c-8-4-5-15 4-13M0 0c0 22 10 34 28 34c11 0 17-9 13-17c-4-8-15-5-13 4" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round"/><circle r="3.5" fill="url(#g)"/></g>
+<path d="M186 432V346Q186 294 238 294H362Q414 294 414 346V432Z" fill="#081224"/>
+<g clip-path="url(#gwin)">
+<circle cx="300" cy="370" r="120" fill="url(#gl)" id="wglow" opacity=".35"/>
+<g id="gears" fill="url(#g)" stroke="#8a5f22" stroke-width="1.5"></g>
+<rect x="292" y="316" width="112" height="64" rx="10" fill="url(#drm)"/>
+<rect x="284" y="314" width="10" height="68" rx="3" fill="url(#g)"/><rect x="402" y="314" width="10" height="68" rx="3" fill="url(#g)"/>
+<g id="pins" fill="#fff6dc"></g>
+<rect x="288" y="396" width="122" height="14" rx="2" fill="#5a4a34"/>
+<g id="comb" stroke="#c9d2da" stroke-width="5" stroke-linecap="round"></g>
+<path d="M186 294h70l-56 140h-14z" fill="#fff" opacity=".07"/><path d="M270 294h18l-56 140h-18z" fill="#fff" opacity=".05"/>
+</g>
+<path d="M186 432V346Q186 294 238 294H362Q414 294 414 346V432Z" fill="none" stroke="url(#g)" stroke-width="4"/>
+<path d="M194 432V347Q194 302 240 302H360Q406 302 406 347V432" fill="none" stroke="#fbe3a6" stroke-opacity=".4"/>
+<path d="M300 440l9 8-9 8-9-8z" fill="url(#g)"/>
+<g fill="url(#g)" stroke="#8a5f22" stroke-width="1.5"><ellipse cx="116" cy="478" rx="24" ry="11"/><ellipse cx="484" cy="478" rx="24" ry="11"/><ellipse cx="116" cy="474" rx="16" ry="5" fill="#fbe3a6" stroke="none" opacity=".5"/><ellipse cx="484" cy="474" rx="16" ry="5" fill="#fbe3a6" stroke="none" opacity=".5"/></g>
+<rect x="514" y="350" width="22" height="12" rx="2" fill="url(#g)"/><rect x="530" y="346" width="8" height="20" rx="3" fill="#c08a33"/>
+<g id="key"><path fill-rule="evenodd" d="M0 0C6 -34 40 -38 42 -12C43 -2 26 0 0 0C26 0 43 2 42 12C40 38 6 34 0 0ZM22 -16a7 7 0 1 0 0.1 0ZM22 16a7 7 0 1 0 0.1 0Z" fill="url(#g)" stroke="#8a5f22" stroke-width="1.5"/></g>
+<ellipse cx="300" cy="244" rx="114" ry="25" fill="#9b6d28"/>
+<g id="scal" fill="url(#g)"></g>
+<ellipse cx="300" cy="235" rx="112" ry="24" fill="url(#g)"/>
+<ellipse cx="300" cy="234" rx="102" ry="20" fill="url(#snw)"/>
+<g id="fig"></g>
+<g id="notes" fill="#f3d48e" stroke="#f3d48e" stroke-width="2.5"></g>
+</svg>
+<div class="imsg" id="imsg"><b>歲末微光，予你一份祝願。</b><span>在這一年即將輕輕翻頁的時候，<br>願你暫時放下手邊的忙碌，<br>為自己留下一小段安靜的時光。</span><span>這裡藏著十二份來自冬日的祝福。</span><span>跟隨此刻的心意，選擇一張牌吧。</span><i>A little winter magic, meant for you.</i></div>
+<div class="ctl ictl">
+<p class="hint" id="ihint">轉動發條，聽它為你唱一首歌</p>
+<div class="btns"><button id="wind" type="button">上發條</button><button id="toDraw" type="button" hidden>抽一張祝福</button></div>
+<button class="skip" id="skip" type="button">直接抽牌</button>
+</div>
+</section>
+
+<style>
+.table{position:relative;width:100%;max-width:900px;margin-top:6px;transition:opacity .45s}
+.table.fade{opacity:0}
+.c{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:7/12;margin-left:calc(var(--w) / -2);margin-top:calc(var(--w) * -6 / 7);container-type:inline-size;perspective:1600px;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .5s;cursor:pointer;outline:0}
+.quick .c{transition-duration:.34s}
+.still .c,.still .in{transition:none!important}
+.c.gone{opacity:0;pointer-events:none}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.c.open .in{transform:rotateY(180deg)}
+.c.open.letter .in{transform:rotateY(360deg)}
+.f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3.7cqw;overflow:hidden;box-shadow:0 26px 44px -20px #000c,0 0 0 1px #e8b85c40}
+.c:focus-visible .f{box-shadow:0 0 0 3px #E8B85C,0 26px 44px -20px #000c}
+.fr{transform:rotateY(180deg)}
+.c.open .fr{animation:glow 2.6s ease-out .5s both}
+.f svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bless{position:absolute;left:6%;right:6%;top:55%;bottom:4.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.6cqw;text-align:center}
+.bless p{margin:0;line-height:1.85}
+.bless .m{font-weight:500;font-size:3.4cqw;color:#f6ead2c4}
+.bless .sep{display:block;width:24cqw;height:1px;background:linear-gradient(90deg,transparent,#E8B85C,transparent)}
+.bless .s2{width:10cqw;opacity:.7}
+.bless .end{font-weight:500;font-size:3.2cqw;color:#e8b85cd8;letter-spacing:.04em}
+.bless .b{font-weight:600;font-size:3.8cqw;color:#f8e0a4}
+.bless i{font:italic 500 3.6cqw/1.35 "Cormorant Garamond",serif;color:#e8b85cd0;letter-spacing:.02em}
+.ltr{position:absolute;inset:0;display:none}
+.c.chosen .ltr{display:block}
+.c.chosen .pat{display:none}
+.drawn{position:absolute;left:0;right:0;top:21%;margin:0;text-align:center;font:italic 500 4cqw "Cormorant Garamond","Noto Serif TC",serif;color:#e8b85cd8;letter-spacing:.06em}
+.note{position:absolute;left:14%;right:14%;top:22%;bottom:12.6%;display:flex;flex-direction:column;gap:1.4cqw}
+.note input,.note textarea{font:500 max(16px,3.9cqw)/2 "Noto Serif TC",serif;color:#f6ead2;background:transparent;border:0;padding:0;margin:0;outline:0;width:100%}
+.note input{color:#f8e0a4;font-weight:600;border-bottom:1px solid #e8b85c55;line-height:1.9}
+.note .close{margin:0;text-align:center;font:500 3.5cqw/1.75 "Noto Serif TC",serif;color:#e8b85c;letter-spacing:.04em}
+.note #from{text-align:right;border:0;border-top:1px solid #e8b85c55}
+.note textarea{flex:1;resize:none;background:repeating-linear-gradient(transparent 0 calc(2em - 1px),#e8b85c38 calc(2em - 1px) 2em);background-attachment:local}
+.note input,.note textarea{pointer-events:none;caret-color:transparent;-webkit-user-select:none;user-select:none}
+.note ::placeholder{color:#e8b85c70}
+@keyframes glow{0%{box-shadow:0 26px 44px -20px #000c,0 0 0 1px #e8b85c40}35%{box-shadow:0 0 70px 14px #ffd27a77,0 0 0 2px #fbe3a6}100%{box-shadow:0 26px 44px -20px #000c,0 0 46px 2px #e8b85c33}}
+</style>
+<div class="table" id="table" hidden role="group" aria-label="祝福牌桌"></div>
+
+<style>
+.ctl{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 16px 30px}
+.hint{margin:0;min-height:1.6em;font-size:16px;letter-spacing:.14em;color:#e8b85cd8;text-align:center}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+button{font:600 15px "Noto Serif TC",serif;letter-spacing:.14em;padding:12px 26px 12px 30px;min-height:44px;color:#20160a;background:linear-gradient(#f5d58c,#d9a443);border:0;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px -8px #e8b85caa,inset 0 1px 0 #fff8;transition:transform .2s}
+button:hover{transform:translateY(-1px)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.ghost{background:transparent;color:#f3d48e;box-shadow:inset 0 0 0 1.5px #e8b85c99}
+</style>
+<div class="ctl" id="mainctl" hidden>
+<p class="hint" id="hint">準備好了，就洗牌吧</p>
+<div class="btns">
+<button id="go" type="button">洗牌，抽一張</button>
+<button id="turn" type="button" class="ghost" hidden>看背面的話</button>
+<button id="again" type="button" hidden>再抽一次</button>
+</div>
+</div>
+
+<div hidden id="stash">
+<div class="ltr" id="ltr">
+<svg viewBox="0 0 700 1200" aria-hidden="true">
+<rect width="700" height="1200" fill="#1a3058"/>
+<rect width="700" height="1200" fill="url(#lat)"/>
+<rect x="12" y="12" width="676" height="1176" rx="20" fill="none" stroke="url(#g)" stroke-width="3"/>
+<rect x="23" y="23" width="654" height="1154" rx="12" fill="none" stroke="#E8B85C" stroke-opacity=".6"/>
+<text x="350" y="130" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="30" fill="url(#g)" letter-spacing="8">MMXXVI</text>
+<text x="350" y="196" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600" font-size="34" fill="#f8e0a4" letter-spacing="12">寫給你的話</text>
+<rect x="70" y="236" width="560" height="824" rx="16" fill="#081327" fill-opacity=".55" stroke="url(#g)" stroke-width="1.6"/>
+<rect x="80" y="246" width="540" height="804" rx="10" fill="none" stroke="#E8B85C" stroke-opacity=".28"/>
+<g stroke="url(#g)" stroke-width="1.5"><path d="M150 1110H318M382 1110H550"/></g>
+<path d="M350 1094L362 1110L350 1126L338 1110Z" fill="url(#g)"/>
+</svg>
+<form class="note" id="note" autocomplete="off">
+<input id="to" readonly tabindex="-1" aria-label="寫給誰" value="Hi,">
+<textarea id="msg" readonly tabindex="-1" aria-label="想說的話">謝謝你今年的陪伴，
+不論你抽中那一張卡牌，
+每一張都是我對你的祝福，
+願2027的你，
+忙得有意義，
+閒時也自在。</textarea>
+<p class="close">願你所行皆有光，所遇皆有暖，<br>所念皆有回響，所願皆有花開。</p>
+<input id="from" readonly tabindex="-1" aria-label="署名" value="—— 梓">
+</form>
+</div>
+</div>
+
+<script>
+{
+const star=(x,y,r)=>`M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z`;
+const NUM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+
+let flake='<circle cx="350" cy="500" r="200" fill="url(#gl)" stroke="none"/>';
+for(let k=0;k<6;k++)flake+=`<g transform="rotate(${k*60} 350 500)"><path d="M350 500V300M350 420l-42-42M350 420l42-42M350 352l-30-30M350 352l30-30"/><circle cx="350" cy="290" r="9" fill="url(#g)"/></g>`;
+flake+='<path d="M350 462l33 19v38l-33 19l-33-19v-38z" fill="#0b1a33"/>';
+
+let wreath='<circle cx="350" cy="500" r="150" fill="url(#gl)" stroke="none"/>';
+for(let k=0;k<30;k++){const a=k/30*Math.PI*2,r=k%2?140:166,x=350+Math.cos(a)*r,y=500+Math.sin(a)*r;
+  wreath+=`<ellipse rx="36" ry="14" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*180/Math.PI+60).toFixed(1)})" fill="${k%3?'#2f7a5c':'#256b4f'}" stroke-width="1.5"/>`}
+for(let k=0;k<10;k++){const a=k/10*Math.PI*2+.3,x=350+Math.cos(a)*154,y=500+Math.sin(a)*154;wreath+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#d8463b" stroke="none"/>`}
+wreath+='<path d="M350 652c-50-50-120-40-112 4c6 32 66 26 112-4z" fill="#B8322B"/><path d="M350 652c50-50 120-40 112 4c-6 32-66 26-112-4z" fill="#B8322B"/><path d="M342 662l-36 76M358 662l36 76" stroke="#B8322B" stroke-width="14"/><circle cx="350" cy="654" r="15" fill="url(#g)"/>';
+
+const mit='<path d="M-52 110V10a52 64 0 0 1 104 0v100z" fill="#B8322B"/><path d="M-52 58c-32 4-50-12-47-32c3-18 26-24 47-8" fill="#B8322B"/><path d="M-34 24h68M-34 58h68" stroke-dasharray="4 10" stroke-width="3"/><rect x="-60" y="106" width="120" height="42" rx="8" fill="url(#g)" stroke="none"/><path d="M-50 127h100" stroke="#1a3058" stroke-width="3" stroke-dasharray="6 6"/>';
+
+const C=[
+ {en:'THE LANTERN',zh:'提燈',b:['願你在最暗的夜裡','也有一盞為你亮的燈'],e:'May there always be a light for you',ic:`<circle cx="350" cy="236" r="16"/><path d="M350 252v34"/><path d="M288 286h124l-18 40h-88z" fill="url(#g)"/><rect x="278" y="326" width="144" height="236" rx="24" fill="#0b1a33"/><circle cx="350" cy="446" r="130" fill="url(#gl)" stroke="none"/><path d="M350 384c34 44 38 86 0 118c-38-32-34-74 0-118z" fill="#ffd27a" stroke="#ffe7b0" stroke-width="2"/><path d="M350 430c14 20 16 40 0 52c-16-12-14-32 0-52z" fill="#fff6dc" stroke="none"/><path d="M314 326v236M386 326v236" stroke-width="2" opacity=".55"/><path d="M266 562h168l-20 42H286z" fill="url(#g)"/><path d="M300 604v24h100v-24"/>`},
+ {en:'THE STAR',zh:'星星',b:['願你許下的願望','都被溫柔地聽見'],e:'May your wishes be heard',ic:`<circle cx="350" cy="500" r="212" stroke-width="2" stroke-dasharray="2 12" opacity=".7"/><circle cx="350" cy="500" r="170" fill="url(#gl)" stroke="none"/><path d="${star(350,500,170)}" fill="url(#g)" stroke="none"/><path d="${star(350,500,64)}" fill="#fff6dc" stroke="none" opacity=".6"/><g fill="url(#g)" stroke="none"><path d="${star(212,330,26)}"/><path d="${star(500,345,18)}"/><path d="${star(488,690,30)}"/><path d="${star(222,660,16)}"/></g>`},
+ {en:'THE HEARTH',zh:'爐火',b:['願你回家的路上','總有燈為你亮著'],e:'May a warm light guide you home',ic:`<path d="M180 350h340v32H180z" fill="url(#g)" stroke="none"/><path d="M205 382h290v330H205z" fill="#3a2433"/><path d="M270 712V548a80 80 0 0 1 160 0v164z" fill="#0b1426"/><circle cx="350" cy="640" r="120" fill="url(#gl)" stroke="none"/><path d="M350 566c40 50 46 96 4 134c-50-20-58-76-4-134z" fill="#e8673c" stroke="none"/><path d="M314 612c24 30 26 58 4 88c-34-14-36-54-4-88z" fill="#f29a45" stroke="none"/><path d="M388 606c22 30 24 62 0 94c-30-16-30-56 0-94z" fill="#f29a45" stroke="none"/><path d="M352 624c18 24 20 48 0 76c-22-18-22-48 0-76z" fill="#ffe0a0" stroke="none"/><path d="M295 704l110-14M295 690l110 14" stroke="#8a5a3a" stroke-width="12"/><path d="M190 712h320" stroke-width="6"/><path d="M230 382v56l-16 22a14 14 0 0 0 22 16l24-28v-66z" fill="#B8322B" stroke-width="2"/><path d="M470 382v56l16 22a14 14 0 0 1-22 16l-24-28v-66z" fill="#B8322B" stroke-width="2"/>`},
+ {en:'THE SNOWFLAKE',zh:'雪花',b:['願你的與眾不同','被好好珍惜'],e:'May your uniqueness be cherished',ic:flake},
+ {en:'THE COCOA',zh:'熱可可',b:['願你所有的疲憊','都有地方安放'],e:'May your weariness find rest',ic:`<ellipse cx="350" cy="690" rx="170" ry="26"/><path d="M460 480a52 52 0 0 1 0 116" stroke-width="14"/><path d="M240 440h220v170a56 56 0 0 1-56 56H296a56 56 0 0 1-56-56z" fill="#B8322B"/><ellipse cx="350" cy="440" rx="110" ry="16" fill="#5a3324"/><path d="M350 600c-34-22-46-40-34-56c10-12 26-10 34 4c8-14 24-16 34-4c12 16 0 34-34 56z" fill="url(#g)" stroke="none"/><g stroke-width="4" opacity=".85"><path d="M302 404c-20-28 20-46 0-74s20-44 0-70"/><path d="M350 404c-22-32 22-52 0-84s22-52 0-84"/><path d="M398 404c-20-28 20-46 0-74s20-44 0-70"/></g>`},
+ {en:'THE MITTENS',zh:'手套',b:['願你冷的時候','總有溫暖剛好在身邊'],e:'May warmth find you on cold days',ic:`<circle cx="350" cy="520" r="190" fill="url(#gl)" stroke="none"/><path d="M262 600C246 740 454 740 438 600" stroke-width="3"/><g transform="translate(262 440) rotate(-14)">${mit}</g><g transform="translate(438 440) rotate(14) scale(-1 1)">${mit}</g><path d="${star(350,350,20)}" fill="url(#g)" stroke="none"/>`},
+ {en:'THE EVERGREEN',zh:'松樹',b:['願你在寒冬裡','依然長青'],e:'May you stay evergreen',ic:`<circle cx="350" cy="300" r="110" fill="url(#gl)" stroke="none"/><path d="M350 306l-84 124h46l-78 120h48l-88 130h312l-88-130h48l-78-120h46z" fill="#1F5C46"/><rect x="330" y="680" width="40" height="46" fill="#6b3a22"/><g stroke-width="3" opacity=".85"><path d="M304 440Q350 468 396 432"/><path d="M262 560Q350 600 438 556"/></g><g stroke="none"><circle cx="300" cy="478" r="10" fill="#d8463b"/><circle cx="398" cy="508" r="10" fill="url(#g)"/><circle cx="332" cy="606" r="11" fill="url(#g)"/><circle cx="432" cy="640" r="10" fill="#d8463b"/><circle cx="268" cy="646" r="10" fill="#d8463b"/><circle cx="366" cy="404" r="9" fill="#d8463b"/></g><path d="${star(350,288,34)}" fill="#ffd27a" stroke="none"/>`},
+ {en:'THE BELL',zh:'鈴鐺',b:['願所有的好消息','都準時來敲門'],e:'May good news ring at your door',ic:`<path d="M180 460c-14 30-14 70 0 100M520 460c14 30 14 70 0 100" stroke-width="3" opacity=".6"/><path d="M350 330c-78 0-108 72-108 160v76l-42 52h300l-42-52v-76c0-88-30-160-108-160z" fill="url(#g)" stroke="none"/><path d="M200 618h300" stroke="#8a5f22" stroke-width="4"/><path d="M288 430c8-38 28-58 50-66" stroke="#fff6dc" stroke-width="8" opacity=".5"/><circle cx="350" cy="650" r="22" fill="url(#g)" stroke="none"/><path d="M342 330l-40 70M358 330l40 70" stroke="#B8322B" stroke-width="12"/><path d="M350 320c-40-50-110-40-100 0c8 30 60 20 100 0z" fill="#B8322B" stroke-width="2"/><path d="M350 320c40-50 110-40 100 0c-8 30-60 20-100 0z" fill="#B8322B" stroke-width="2"/><circle cx="350" cy="320" r="14" fill="#8f2219" stroke-width="2"/>`},
+ {en:'THE MOON',zh:'月亮',b:['願你夜夜好眠','醒來有好心情'],e:'May your nights be restful',ic:`<circle cx="350" cy="480" r="210" fill="url(#gl)" stroke="none"/><path d="M420 330A160 160 0 1 0 420 630A130 130 0 1 1 420 330Z" fill="url(#g)" stroke="none"/><path d="M286 470q14 12 28 0" stroke="#1a3058" stroke-width="5"/><g font-family="Cinzel,serif" fill="#f3d48e" stroke="none"><text x="452" y="390" font-size="44">z</text><text x="490" y="340" font-size="32">z</text><text x="518" y="300" font-size="22">z</text></g><path d="M196 706a40 40 0 0 1 60-40a56 56 0 0 1 100 10a40 40 0 0 1 50 30z" fill="#2a4775" stroke-width="3"/><g fill="url(#g)" stroke="none"><path d="${star(200,360,14)}"/><path d="${star(520,600,18)}"/></g>`},
+ {en:'THE GIFT',zh:'禮物',b:['願你收到的','剛好是你需要的'],e:'May you receive just what you need',ic:`<circle cx="350" cy="560" r="200" fill="url(#gl)" stroke="none"/><rect x="226" y="460" width="248" height="230" rx="6" fill="#B8322B"/><rect x="210" y="410" width="280" height="56" rx="6" fill="#c9443a"/><rect x="334" y="410" width="32" height="280" fill="url(#g)" stroke="none"/><path d="M350 410c-50-70-130-60-120-14c8 34 70 30 120 14z" stroke-width="10"/><path d="M350 410c50-70 130-60 120-14c-8 34-70 30-120 14z" stroke-width="10"/><circle cx="350" cy="408" r="15" fill="url(#g)"/><g fill="url(#g)" stroke="none"><path d="${star(522,370,22)}"/><path d="${star(184,560,15)}"/></g>`},
+ {en:'THE CANDLE',zh:'蠟燭',b:['願你溫柔待人','也被溫柔以待'],e:'May gentleness return to you',ic:`<circle cx="350" cy="340" r="160" fill="url(#gl)" stroke="none"/><path d="M350 268c28 36 32 70 0 96c-32-26-28-60 0-96z" fill="#ffd27a" stroke="#ffe7b0" stroke-width="2"/><path d="M350 308c12 16 13 32 0 44c-13-12-12-28 0-44z" fill="#fff6dc" stroke="none"/><path d="M350 364v28" stroke="#3a2a1a" stroke-width="4"/><path d="M296 400h108v300H296z" fill="#f3e6c9" stroke-width="4"/><path d="M296 400h108v30c-10 0-12 30-22 30s-10-22-20-22-12 40-24 40-10-30-20-30-12 16-22 16z" fill="#fffaf0" stroke="none"/><ellipse cx="350" cy="704" rx="140" ry="18"/><path d="M350 712c-40-30-90-26-120 0c30 20 80 24 120 0z" fill="#2f7a5c" stroke-width="2"/><path d="M350 712c40-30 90-26 120 0c-30 20-80 24-120 0z" fill="#2f7a5c" stroke-width="2"/><g fill="#d8463b" stroke="none"><circle cx="340" cy="712" r="9"/><circle cx="360" cy="704" r="9"/><circle cx="354" cy="722" r="8"/></g>`},
+ {en:'THE WREATH',zh:'花圈',b:['願你被愛','團團圍住'],e:'May you be wrapped in love',ic:wreath}
+];
+
+const TX=[
+ {m:['提燈從不試圖照亮整片夜色，','它只是陪著行走的人，','將腳下的路，一寸一寸地變得明亮。'],b:['願你對尚未抵達的遠方懷抱期待，','也對此刻的每一步，心懷篤定。'],e:'May light find you with every step.'},
+ {m:['每一道抵達眼底的星光，','都曾穿越漫長的歲月。','有些美好，需要一點時間才會抵達。'],b:['願你這一年悄悄種下的努力，','在往後的某一天，開成滿天星河。'],e:'May your quiet efforts bloom into stars.'},
+ {m:['添一塊柴，火就旺一點。','日子也是這樣，','慢慢添柴，慢慢變暖。'],b:['願你往後的歲月裡，','有人知你冷暖，有處讓你安心，','有平凡日子裡長長久久的溫柔。'],e:'May you always come home to warmth.'},
+ {m:['沒有兩片雪花長得一樣，','它們不必比較，','各自有獨特的美好。'],b:['願你自在地成為自己，','也恰好有人，懂得欣賞你所有的與眾不同。'],e:'May you be loved for all that makes you, you.'},
+ {m:['熱可可捧在手心的那幾分鐘，','是冬天裡最簡單的幸福。'],b:['願你不必總是趕路，','偶爾停下來嚐嚐生活的甜。'],e:'May life be sweet, and yours to savor.'},
+ {m:['冬天裡的兩隻手套，','各自朝著不同的方向，','卻剛好成為一雙。'],b:['願你身邊有懂你的人，','不必和你相同，也能與你並肩，','走過每一個需要溫暖的日子。'],e:'May you find those who fit you, just as you are.'},
+ {m:['松樹將漫長的歲月藏進年輪，','將向下生長的力量，','化作枝頭四季如初的青綠。'],b:['願歲月賦予你沉穩，','也為你留住最初的赤誠。','往後四季，依然青翠如初。'],e:'May you grow in wisdom and stay young at heart.'},
+ {m:['一枚小小的鈴鐺，','只需微風輕輕經過，','便能讓整條街道有了節日的模樣。'],b:['願你不經意間給予世界的善意，','在某個意想不到的日子裡，','化作驚喜，輕輕回到你身旁。'],e:'May your kindness find its way back to you.'},
+ {m:['月亮每晚的樣子都不一樣，','有時盈滿，有時纖細。'],b:['願你懂得欣賞每一個階段的自己，','從容地休息，自在地生長，','依照自己的時序，慢慢圓滿。'],e:'May you find beauty in every phase of yourself.'},
+ {m:['英文裡，禮物與此刻，','恰好共用同一個名字——Present。','彷彿時間也在提醒我們，眼前值得珍藏。'],b:['願你多年以後回望今天，','才發現那些曾以為平凡的片刻，','早已是生命悄悄送給你的珍寶。'],e:'May ordinary moments become treasured memories.'},
+ {m:['一束燭光輕輕靠近另一束燭光，','世界便多了一份明亮。','溫柔亦是如此，總能在分享之間，悄悄生長。'],b:['願你有照亮他人的溫柔，','也有被人悉心呵護的幸運。','願你給予世界的美好，自己也能擁有。'],e:'May the light you give surround you too.'},
+ {m:['一枝一葉，沿著時光的方向交織，','直到最後一片葉子，遇見最初的那一片，','就像一年走到盡頭，又接上了新的開始。'],b:['願走過的每一段歲月，都成為生命的花紋，','願即將展開的新篇章，','有如期而至的美好，也有不期而遇的浪漫。'],e:'May each new beginning bring unexpected wonder.'}
+];
+TX.forEach((t,i)=>Object.assign(C[i],t));
+
+const corners=[[44,44],[656,44],[44,1156],[656,1156]].map(([x,y])=>`<path d="${star(x,y,11)}"/>`).join('');
+const frame=`<rect x="12" y="12" width="676" height="1176" rx="20" fill="none" stroke="url(#g)" stroke-width="3"/><rect x="23" y="23" width="654" height="1154" rx="12" fill="none" stroke="#E8B85C" stroke-opacity=".6"/><g fill="url(#g)">${corners}</g>`;
+const twinkle=[[190,270,6],[510,250,7],[196,480,5],[505,470,6],[282,200,3],[426,190,4],[528,360,4],[176,370,4]].map(([x,y,r])=>`<path d="${star(x,y,r)}"/>`).join('');
+
+const ARCH='M150 570V350A200 200 0 0 1 550 350V570Z';
+const face=(c,i)=>`<svg viewBox="0 0 700 1200" aria-hidden="true">
+<rect width="700" height="1200" fill="#1a3058"/><rect width="700" height="1200" fill="url(#lat)"/>${frame}
+<path d="${ARCH}" fill="url(#win)"/>
+<g clip-path="url(#wc)"><g fill="#f3d48e" opacity=".8">${twinkle}</g>
+<g transform="translate(350 366) scale(.6) translate(-350 -490)" fill="none" stroke="url(#g)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">${c.ic}</g></g>
+<path d="${ARCH}" fill="none" stroke="url(#g)" stroke-width="3.5"/>
+<path d="M160 560V350A190 190 0 0 1 540 350V560Z" fill="none" stroke="#E8B85C" stroke-opacity=".5"/>
+<g stroke="url(#g)" stroke-width="1.5"><path d="M190 90H290M410 90H510"/></g>
+<text x="350" y="92" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="36" fill="url(#g)" letter-spacing="4" dy="12">${NUM[i]}</text>
+<path d="M170 592H118L136 616L118 640H170Z" fill="#8f2219"/><path d="M530 592H582L564 616L582 640H530Z" fill="#8f2219"/>
+<rect x="150" y="588" width="400" height="54" fill="#B8322B"/>
+<path d="M160 595H540M160 635H540" stroke="#E8B85C" stroke-opacity=".7" stroke-width="1.2"/>
+<text x="350" y="624" text-anchor="middle" fill="#fbe7b4"><tspan font-family="'Noto Serif TC',serif" font-weight="600" font-size="23" letter-spacing="4">${c.zh}</tspan><tspan font-family="Cinzel,serif" font-weight="700" font-size="${c.en.length>12?19:21}" letter-spacing="2" dx="10">· ${c.en}</tspan></text>
+</svg><div class="bless"><p class="m">${c.m.join('<br>')}</p><span class="sep"></span><p class="b">${c.b.join('<br>')}</p><i>${c.e}</i></div>`;
+
+let rays='';for(let k=0;k<48;k++){const a=k/48*Math.PI*2,L=k%2?250:300;rays+=`<line x1="${(350+Math.cos(a)*140).toFixed(1)}" y1="${(600+Math.sin(a)*140).toFixed(1)}" x2="${(350+Math.cos(a)*L).toFixed(1)}" y2="${(600+Math.sin(a)*L).toFixed(1)}" stroke-width="${k%2?1:2}" stroke-opacity="${k%2?.35:.6}"/>`}
+const BACK=`<svg class="pat" viewBox="0 0 700 1200" aria-hidden="true">
+<rect width="700" height="1200" fill="#5e1720"/><rect width="700" height="1200" fill="url(#latB)"/>${frame}
+<rect x="60" y="60" width="580" height="1080" rx="10" fill="none" stroke="#E8B85C" stroke-opacity=".35" stroke-dasharray="2 8" stroke-linecap="round"/>
+<circle cx="350" cy="600" r="300" fill="url(#gl)" opacity=".5"/>
+<g stroke="#E8B85C" stroke-linecap="round">${rays}</g>
+<circle cx="350" cy="600" r="124" fill="#4a1018" stroke="url(#g)" stroke-width="3"/>
+<circle cx="350" cy="600" r="108" fill="none" stroke="#E8B85C" stroke-opacity=".6" stroke-dasharray="1 8" stroke-linecap="round" stroke-width="2"/>
+<path d="${star(350,600,84)}" fill="url(#g)"/>
+<path d="M372 216A44 44 0 1 0 372 304A35 35 0 1 1 372 216Z" fill="url(#g)"/>
+<g fill="url(#g)"><path d="${star(350,960,26)}"/><path d="${star(290,980,10)}"/><path d="${star(410,980,10)}"/></g>
+<text x="350" y="1070" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="24" fill="url(#g)" letter-spacing="6">WINTER BLESSINGS</text>
+</svg>`;
+
+// ---------- table ----------
+const tb=document.getElementById('table'),hint=document.getElementById('hint');
+const go=document.getElementById('go'),turnB=document.getElementById('turn'),again=document.getElementById('again');
+const ltr=document.getElementById('ltr'),stash=document.getElementById('stash'),drawn=null;
+const N=C.length,wait=ms=>new Promise(r=>setTimeout(r,ms));
+let els=[],order=[...Array(N).keys()],state='deck',W=300,pick=-1,busy=false,jit=[];
+
+for(let i=0;i<N;i++){
+  const el=document.createElement('div');el.className='c';el.tabIndex=-1;el.setAttribute('role','button');el.setAttribute('aria-label',`第 ${i+1} 張牌`);
+  el.innerHTML=`<div class="in"><div class="f bk">${BACK}</div><div class="f fr"></div></div>`;
+  el.addEventListener('click',e=>{if(e.target.closest('form'))return;if(state==='fan')choose(i);else if(state==='deck'&&!busy)start()});
+  el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&state==='fan'){e.preventDefault();choose(i)}});
+  tb.appendChild(el);els.push(el);jit.push((Math.random()-.5)*4);
+}
+
+const tf=(x,y,a,s)=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${a.toFixed(2)}deg) scale(${s})`;
+function fanT(i){
+  const cw=tb.clientWidth,H=W*12/7,s=cw<520?.34:.4,sw=W*s,A=cw<520?40:46,rad=A*Math.PI/180;
+  const ex=sw/2*Math.cos(rad)+sw*6/7*Math.sin(rad);
+  const R=Math.max(60,Math.min(H*.72,(cw/2-ex-8)/Math.sin(rad))),a=-A+2*A*i/(N-1),ar=a*Math.PI/180;
+  const py=R*(1+Math.cos(rad))/2;
+  return tf(Math.sin(ar)*R,-Math.cos(ar)*R+py,a,s);
+}
+function place(){
+  els.forEach((el,i)=>{
+    let t;
+    if(state==='deck')t=tf(-i*.6,-i*.9,jit[i],.5);
+    else if(state==='fan')t=fanT(i);
+    else t=i===pick?tf(0,0,0,1):fanT(i)+' translateY(50px)';
+    el.style.transform=t;el.style.zIndex=state==='picked'&&i===pick?50:i;
+  });
+}
+function layout(){
+  const cw=tb.clientWidth;
+  W=Math.max(190,Math.min(cw*.8,(innerHeight-210)*7/12,380));
+  tb.style.setProperty('--w',W+'px');tb.style.height=(W*12/7+20)+'px';place();
+}
+new ResizeObserver(layout).observe(tb);layout();
+
+async function shuffle(){
+  busy=true;hint.textContent='洗牌中……';
+  for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  els.forEach((el,i)=>{el.querySelector('.fr').innerHTML=face(C[order[i]],order[i]);el.setAttribute('aria-label',`第 ${i+1} 張牌`)});
+  tb.classList.add('quick');
+  for(let r=0;r<2;r++){
+    els.forEach((el,i)=>{const d=i%2?1:-1;el.style.transform=tf(d*W*.3,-i*.6,d*7+jit[i],.5)});await wait(360);
+    state='deck';jit=jit.map(()=>(Math.random()-.5)*4);place();await wait(360);
+  }
+  tb.classList.remove('quick');
+  state='fan';els.forEach((el,i)=>{el.style.transitionDelay=i*45+'ms';el.tabIndex=0});place();
+  await wait(700+N*45);els.forEach(el=>el.style.transitionDelay='');
+  hint.textContent='憑直覺，選一張牌';busy=false;
+}
+function start(){if(busy)return;go.hidden=true;shuffle()}
+
+function choose(i){
+  if(busy)return;busy=true;pick=i;state='picked';
+  const el=els[i],c=C[order[i]];
+  els.forEach((e,j)=>{e.tabIndex=-1;if(j!==i)e.classList.add('gone')});
+  place();hint.textContent='';
+  setTimeout(()=>{el.classList.add('open');el.setAttribute('aria-label',`${c.zh}：${c.m.join('')}${c.b.join('')}`)},650);
+  setTimeout(()=>{el.querySelector('.bk').appendChild(ltr);el.classList.add('chosen')},1150);
+  setTimeout(()=>{hint.textContent=`${NUM[order[i]]} · ${c.zh}`;turnB.hidden=again.hidden=false;turnB.textContent='看背面的話';busy=false},1700);
+}
+
+turnB.addEventListener('click',()=>{const el=els[pick];if(!el)return;const on=el.classList.toggle('letter');turnB.textContent=on?'翻回牌面':'看背面的話'});
+again.addEventListener('click',async()=>{
+  if(busy)return;busy=true;turnB.hidden=again.hidden=true;hint.classList.remove('end');hint.textContent='';
+  tb.classList.add('fade');await wait(480);
+  tb.classList.add('still');
+  els.forEach(e=>e.classList.remove('open','letter','chosen','gone'));
+  stash.appendChild(ltr);state='deck';pick=-1;place();void tb.offsetWidth;
+  tb.classList.remove('still');tb.classList.remove('fade');await wait(500);
+  busy=false;shuffle();
+});
+go.addEventListener('click',start);
+document.getElementById('note').addEventListener('submit',e=>e.preventDefault());
+
+
+
+
+// ---------- music box intro ----------
+const intro=document.getElementById('intro'),windB=document.getElementById('wind'),toDraw=document.getElementById('toDraw');
+const imsg=document.getElementById('imsg'),ihint=document.getElementById('ihint'),sndB=document.getElementById('snd');
+const gearsG=document.getElementById('gears'),keyG=document.getElementById('key'),figG=document.getElementById('fig'),notesG=document.getElementById('notes'),halo=document.getElementById('halo');
+function gearPath(r,n){const st=Math.PI*2/n,ri=r*.8;let p=[];for(let k=0;k<n;k++){const a=k*st;[[ri,-.36],[r,-.2],[r,.2],[ri,.36]].forEach(([rr,f])=>p.push(`${(Math.cos(a+f*st)*rr).toFixed(1)} ${(Math.sin(a+f*st)*rr).toFixed(1)}`))}
+  return `<path d="M${p.join('L')}Z"/><circle r="${(r*.5).toFixed(1)}" fill="#0a1426"/><circle r="${(r*.42).toFixed(1)}" fill="none" stroke="#E8B85C" stroke-opacity=".5"/>${[0,1,2].map(k=>`<path d="M0 0L${(Math.cos(k*2.094)*r*.45).toFixed(1)} ${(Math.sin(k*2.094)*r*.45).toFixed(1)}" stroke="url(#g)" stroke-width="5"/>`).join('')}<circle r="${(r*.14).toFixed(1)}"/>`}
+const GE=[{x:236,y:392,r:44,n:15,d:1},{x:260,y:328,r:26,n:9,d:-1},{x:212,y:330,r:16,n:7,d:1}];
+gearsG.innerHTML=GE.map((q,i)=>`<g id="ge${i}" transform="translate(${q.x} ${q.y})">${gearPath(q.r,q.n)}</g>`).join('');
+const geEls=GE.map((q,i)=>document.getElementById('ge'+i));
+const SANTA=`<rect x="-16" y="-6" width="13" height="8" rx="3" fill="#2a1a14"/><rect x="3" y="-6" width="13" height="8" rx="3" fill="#2a1a14"/>
+<path d="M-28 -4Q-30 -48 -16 -66H16Q30 -48 28 -4Z" fill="#C8372D"/><rect x="-29" y="-14" width="58" height="10" rx="4" fill="#fbf6ea"/>
+<rect x="-3" y="-64" width="6" height="52" fill="#fbf6ea"/><rect x="-28" y="-38" width="56" height="8" fill="#2a1a14"/><rect x="-6" y="-40" width="12" height="12" rx="2" fill="none" stroke="#E8B85C" stroke-width="2.5"/>
+<g id="armL"><path d="M-16 -62Q-34 -56 -34 -36" fill="none" stroke="#C8372D" stroke-width="11" stroke-linecap="round"/><circle cx="-34" cy="-32" r="6" fill="#2a1a14"/></g>
+<g id="armR"><path d="M16 -62Q34 -58 36 -40" fill="none" stroke="#C8372D" stroke-width="11" stroke-linecap="round"/><circle cx="36" cy="-35" r="6" fill="#2a1a14"/></g>
+<circle cy="-80" r="15" fill="#f3d2b4"/><path d="M-15 -80Q-16 -52 0 -48Q16 -52 15 -80Q8 -70 0 -72Q-8 -70 -15 -80Z" fill="#fbf6ea"/>
+<path d="M-8 -73Q-4 -77 0 -74Q4 -77 8 -73" fill="none" stroke="#fbf6ea" stroke-width="4" stroke-linecap="round"/><circle cx="-5" cy="-82" r="1.8" fill="#2a1a14"/><circle cx="5" cy="-82" r="1.8" fill="#2a1a14"/><circle cx="-9" cy="-77" r="2.5" fill="#f2a0a0" opacity=".7"/><circle cx="9" cy="-77" r="2.5" fill="#f2a0a0" opacity=".7"/>
+<path d="M-15 -90Q-4 -112 22 -106Q10 -100 14 -90Z" fill="#C8372D"/><rect x="-17" y="-94" width="34" height="8" rx="4" fill="#fbf6ea"/><circle cx="23" cy="-104" r="5.5" fill="#fbf6ea"/>`;
+const ANI=[
+`<ellipse cy="-14" rx="13" ry="14" fill="#fbf6ea" stroke="#d8cbb4" stroke-width="1.2"/><path d="M-6 -36Q-10 -58 -4 -60Q1 -56 -1 -36ZM6 -36Q10 -58 4 -60Q-1 -56 1 -36Z" fill="#fbf6ea" stroke="#d8cbb4" stroke-width="1.2"/><path d="M-4 -40Q-6 -52 -4 -54M4 -40Q6 -52 4 -54" stroke="#f2a0a0" stroke-width="2" fill="none"/><circle cy="-32" r="10" fill="#fbf6ea" stroke="#d8cbb4" stroke-width="1.2"/><circle cx="-3.5" cy="-33" r="1.4" fill="#2a1a14"/><circle cx="3.5" cy="-33" r="1.4" fill="#2a1a14"/><circle cy="-29.5" r="1.3" fill="#e88a9a"/><path d="M-10 -22Q0 -18 10 -22l-2 5q-6 3-12 0z" fill="#C8372D"/>`,
+`<path d="M8 -8Q30 -10 26 -30Q20 -20 8 -16Z" fill="#e07a3a"/><path d="M22 -26Q28 -30 26 -30Q24 -24 21 -24Z" fill="#fbf6ea"/><ellipse cy="-13" rx="12" ry="13" fill="#e07a3a"/><ellipse cy="-10" rx="6" ry="8" fill="#fbf6ea"/><path d="M-11 -36L-8 -50L-2 -40ZM11 -36L8 -50L2 -40Z" fill="#e07a3a"/><path d="M-11 -32Q0 -44 11 -32Q6 -22 0 -21Q-6 -22 -11 -32Z" fill="#e07a3a"/><path d="M-6 -27Q0 -20 6 -27Q3 -22 0 -21Q-3 -22 -6 -27Z" fill="#fbf6ea"/><circle cx="-4" cy="-31" r="1.4" fill="#2a1a14"/><circle cx="4" cy="-31" r="1.4" fill="#2a1a14"/><circle cy="-22.5" r="1.5" fill="#2a1a14"/>`,
+`<ellipse cy="-14" rx="15" ry="15" fill="#8a5a3a"/><ellipse cy="-10" rx="8" ry="8" fill="#c89a72"/><circle cx="-10" cy="-42" r="5" fill="#8a5a3a"/><circle cx="10" cy="-42" r="5" fill="#8a5a3a"/><circle cy="-33" r="12" fill="#8a5a3a"/><ellipse cy="-29" rx="5.5" ry="4.5" fill="#c89a72"/><circle cy="-30.5" r="1.8" fill="#2a1a14"/><circle cx="-4.5" cy="-36" r="1.4" fill="#2a1a14"/><circle cx="4.5" cy="-36" r="1.4" fill="#2a1a14"/><path d="M-12 -22Q0 -17 12 -22l-1 6q-10 4-22 0z" fill="#2f7a5c"/>`,
+`<path d="M-7 -40Q-14 -52 -20 -54M-12 -48Q-16 -48 -18 -44M7 -40Q14 -52 20 -54M12 -48Q16 -48 18 -44" stroke="#8a5f22" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cy="-14" rx="12" ry="14" fill="#c08850"/><circle cx="-4" cy="-14" r="1.6" fill="#fbf6ea"/><circle cx="4" cy="-8" r="1.6" fill="#fbf6ea"/><path d="M-12 -38L-15 -34L-8 -34ZM12 -38L15 -34L8 -34Z" fill="#c08850"/><ellipse cy="-31" rx="9" ry="11" fill="#c08850"/><ellipse cy="-25" rx="5" ry="4" fill="#efd8b8"/><circle cy="-25" r="2.4" fill="#C8372D"/><circle cx="-4" cy="-33" r="1.4" fill="#2a1a14"/><circle cx="4" cy="-33" r="1.4" fill="#2a1a14"/>`];
+function drawFig(){
+  const f=[],bobP=phase==='play';
+  ANI.forEach((svg,i)=>{const th=figA+i*Math.PI/2+Math.PI/4,sn=Math.sin(th),x=Math.cos(th)*80*(1+.2*sn),y=sn*21+Math.min(0,sn)*26,sc=1.1+.25*sn,hop=bobP?Math.abs(Math.sin(figA*3+i))*-8:0;
+    f.push({z:sn,h:`<g transform="translate(${x.toFixed(1)} ${(y+hop).toFixed(1)}) scale(${sc.toFixed(3)})">${svg}</g>`})});
+  const wave=bobP?Math.sin(figA*4)*18:0,sway=bobP?Math.sin(figA*2)*3:0;
+  f.push({z:0,h:`<g transform="translate(0 -4) scale(1.1) rotate(${sway.toFixed(2)})">${SANTA.replace('id="armR"',`id="armR" transform="rotate(${(-wave-10).toFixed(1)} 16 -62)"`)}</g>`});
+  f.push({z:-5,h:'<g fill="#1F5C46"><path d="M-70 -6l-12 -2l12-34l12 34z"/><path d="M66 -8l-10 0l10-28l10 28z"/></g><g fill="#fff" opacity=".9"><path d="M-70 -40l-5 10l5-3l5 3z"/><path d="M66 -36l-4 8l4-2l4 2z"/></g>'});
+  f.sort((p,q)=>p.z-q.z);
+  figG.innerHTML=`<g transform="translate(300 232)">${f.map(o=>o.h).join('')}</g>`;
+}
+
+
+// static ornaments: scalloped platform edge, garland lights, comb
+{let sc='';for(let k=0;k<=18;k++){const a=k/18*Math.PI,x=300+Math.cos(a)*112,y=238+Math.sin(a)*24;sc+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"/>`}document.getElementById('scal').innerHTML=sc;}
+const LT=[];{let g='<path d="M140 62Q220 84 300 62T460 62" fill="none" stroke="#1F5C46" stroke-width="7" stroke-linecap="round"/><path d="M140 62Q220 84 300 62T460 62" fill="none" stroke="#2f7a5c" stroke-width="3" stroke-dasharray="4 6"/>';
+  for(let k=0;k<=10;k++){const t=k/10,x=140+320*t,u=(t*2)%1,y=62+Math.sin(u*Math.PI)*(t<.5?11:11);LT.push(k);g+=`<circle class="lt" cx="${x.toFixed(1)}" cy="${(y+5).toFixed(1)}" r="4.2" fill="${['#ffd27a','#ff7a62','#ffe9b0','#9fe0b8'][k%4]}"/>`}
+  g+='<g transform="translate(300 58)"><path d="M0 0c-14-10-30-8-36 2c12 6 26 6 36-2zM0 0c14-10 30-8 36 2c-12 6-26 6-36-2z" fill="#2f7a5c" stroke="#1F5C46"/><circle cx="-4" cy="2" r="5" fill="#C8372D"/><circle cx="5" cy="3" r="4.5" fill="#d8463b"/></g>';
+  document.getElementById('gar').innerHTML=g;}
+const lts=[...document.querySelectorAll('#gar .lt')];
+const combG=document.getElementById('comb'),pinsG=document.getElementById('pins'),wglow=document.getElementById('wglow');
+const TEETH=13,cv=new Array(TEETH).fill(0),PINS=[...Array(26)].map((_,k)=>({t:k%TEETH,p:(k*2.399)%(Math.PI*2)}));
+function mech(dt,playing){
+  for(let k=0;k<TEETH;k++)cv[k]*=Math.exp(-dt*9);
+  combG.innerHTML=cv.map((v,k)=>{const x=298+k*8.4;return `<path d="M${x.toFixed(1)} 408V${(384-Math.sin(v*40)*v*4).toFixed(1)}"/>`}).join('');
+  pinsG.innerHTML=PINS.map(q=>{const a=q.p+gA*2.2,c=Math.cos(a);if(c<.05)return '';return `<circle cx="${(298+q.t*8.4).toFixed(1)}" cy="${(348+Math.sin(a)*26).toFixed(1)}" r="${(1+c*1.6).toFixed(2)}" opacity="${(.4+c*.6).toFixed(2)}"/>`}).join('');
+  const tm=performance.now()/1000;
+  lts.forEach((l,k)=>l.setAttribute('opacity',playing?(.45+.55*Math.abs(Math.sin(tm*3+k*1.3))).toFixed(2):(phase==='done'?'1':'.55')));
+  wglow.setAttribute('opacity',(.3+speed*.5).toFixed(2));
+}
+let ac=null,sound=true,unl=null;
+function silentWav(){const n=4410,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function unlock(){try{if(!unl){unl=new Audio(silentWav());unl.loop=true;unl.setAttribute('playsinline','')}unl.play().catch(()=>{})}catch(e){}
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();setupAudio()}catch(e){}}
+let bus=null,noiseBuf=null;
+function setupAudio(){if(!ac||bus)return;try{
+  bus=ac.createGain();bus.gain.value=.9;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7500;
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;
+  const dry=ac.createGain();dry.gain.value=.78;const wet=ac.createGain();wet.gain.value=.42;
+  const rv=ac.createConvolver(),len=Math.floor(ac.sampleRate*2.6),ir=ac.createBuffer(2,len,ac.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-t,3.2)*(i<ac.sampleRate*.012?i/(ac.sampleRate*.012):1)}}
+  rv.buffer=ir;bus.connect(lp);lp.connect(dry);lp.connect(rv);rv.connect(wet);dry.connect(comp);wet.connect(comp);comp.connect(ac.destination);
+  noiseBuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.05),ac.sampleRate);const nd=noiseBuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+}catch(e){bus=null}}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(m,v,pan){if(!sound||!ac||!bus)return;try{
+  const f=hz(m),t=ac.currentTime+.01,dur=Math.max(1.4,3.4-(m-60)*.06),out=ac.createGain();out.gain.value=v;let node=out;
+  if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan||0;out.connect(p);node=p}node.connect(bus);
+  [[1,1,dur],[2.01,.14,dur*.45],[3.96,.07,dur*.22],[6.27,.05,.09],[9.1,.025,.04]].forEach(([k,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*k*(1+(Math.random()-.5)*.0012);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)});
+}catch(e){}}
+function tick(){if(!sound||!ac||!bus||!noiseBuf)return;try{const t=ac.currentTime,src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();src.buffer=noiseBuf;bp.type='bandpass';bp.frequency.value=2600+Math.random()*600;bp.Q.value=6;
+  g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.035);src.connect(bp).connect(g).connect(bus);src.start(t);src.stop(t+.05)}catch(e){}}
+// Silent Night (Franz Gruber, 1818 — public domain), music-box arrangement: [midi, eighths]
+const MEL=[[79,3],[81,1],[79,2],[76,6],[79,3],[81,1],[79,2],[76,6],[86,4],[86,2],[83,6],[84,4],[84,2],[79,6],[84,3],[79,1],[76,2],[79,3],[77,1],[74,2],[72,6]];
+const CH=['C','C','C','C','G','G','C','C','C','G','C'],BASS={C:[60,67,64],G:[55,62,65]};
+const EIGHTH=.18,RIT=48,TOT=MEL.reduce((a,n)=>a+n[1],0);
+let phase='idle',pt=0,keyA=0,figA=0,gA=0,speed=0,pos=0,mi=0,nextAt=0,bassAt=0,tail=0,notes=[],last=0,nextTick=0;
+function showDone(){phase='done';speed=0;try{unl&&unl.pause()}catch(e){}imsg.classList.add('on');ihint.textContent='';windB.textContent='再聽一次';windB.classList.add('ghost');toDraw.hidden=false}
+function wind(){
+  if(phase==='wind'||phase==='play'||phase==='settle')return;
+  unlock();
+  phase='wind';pt=0;nextTick=0;ihint.textContent='喀、喀、喀……';
+}
+windB.addEventListener('click',wind);document.getElementById('box').addEventListener('click',wind);
+sndB.addEventListener('click',()=>{sound=!sound;sndB.textContent=sound?'聲音：開':'聲音：關';sndB.setAttribute('aria-pressed',sound)});
+function ibox(ms){
+  if(intro.hidden)return;
+  const now=ms/1000,dt=Math.min(.05,now-(last||now));last=now;pt+=dt;
+  if(phase==='wind'){keyA+=dt*Math.PI*4;if(pt>=nextTick){tick();nextTick+=.25}if(pt>1.5){phase='play';pt=0;pos=0;mi=0;nextAt=0;bassAt=0;tail=0;ihint.textContent='♪'}}
+  else if(phase==='play'){
+    const ramp=Math.min(1,pt/.4);
+    if(mi<MEL.length||pos<nextAt)speed=ramp*(pos<RIT?1:Math.max(.5,1-.5*(pos-RIT)/(TOT-RIT)));
+    else{tail+=dt;speed=Math.max(0,.5*(1-tail/1.6))}
+    pos+=dt*speed/EIGHTH;
+    while(mi<MEL.length&&pos>=nextAt){const [m]=MEL[mi];tone(m,.2,((m-78)/14));cv[(m-60)%TEETH]=1;nextAt+=MEL[mi][1];mi++;
+      notes.push({x:300+(Math.random()-.5)*170,y:220,v:28+Math.random()*24,s:Math.random()*6,l:0})}
+    while(bassAt<TOT&&pos>=bassAt){const b=Math.floor(bassAt/6),k=bassAt%6,ch=BASS[CH[b]];
+      if(k===0){tone(ch[0]-12,.11,-.35);tone(ch[2],.045,.2)}else if(k===3)tone(ch[1],.06,-.2);bassAt+=k<3?3-k:6-k}
+    if(tail>0&&speed<.12)phase='settle';
+  }else if(phase==='settle'){
+    const tgt=Math.ceil(figA/(Math.PI/2))*Math.PI/2;figA+=Math.max(.02,(tgt-figA)*2.4)*dt*1.2;gA+=dt*.1;
+    if(tgt-figA<.01){figA=tgt;showDone()}
+  }
+  if(phase==='play'){figA+=speed*dt*Math.PI*.9;gA+=speed*dt*1.5}
+  geEls.forEach((e,i)=>{const q=GE[i];e.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${(q.d*gA*57.3*16/q.n).toFixed(2)})`)});
+  keyG.setAttribute('transform',`translate(538 356) scale(1 ${Math.cos(keyA).toFixed(3)})`);
+  drawFig();mech(dt,phase==='play');
+  halo.setAttribute('opacity',(phase==='done'?.9:speed*.6).toFixed(2));
+  notes=notes.filter(n=>(n.l+=dt)<2.6);
+  notesG.innerHTML=notes.map(n=>{const x=n.x+Math.sin(n.l*2+n.s)*14,y=n.y-n.l*n.v,o=Math.min(1,n.l*3)*(1-n.l/2.6);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${o.toFixed(2)}"><ellipse rx="6" ry="4.5" transform="rotate(-20)" stroke="none"/><path d="M5 -2V-24q6 4 10 10" fill="none"/></g>`}).join('');
+  requestAnimationFrame(ibox);
+}
+requestAnimationFrame(ibox);
+async function toTable(){
+  intro.classList.add('out');await wait(500);intro.hidden=true;
+  tb.hidden=false;document.getElementById('mainctl').hidden=false;go.hidden=true;layout();
+  await wait(250);shuffle();
+}
+toDraw.addEventListener('click',toTable);document.getElementById('skip').addEventListener('click',toTable);
+
+// ---------- falling snow ----------
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dpr=1;const fl=[];for(let i=0;i<90;i++)fl.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.01+Math.random()*.03,p:Math.random()*6.3});
+function bsize(){dpr=Math.min(devicePixelRatio||1,2);bg.width=Math.round(innerWidth*dpr);bg.height=Math.round(innerHeight*dpr)}
+addEventListener('resize',bsize);bsize();
+function snow(ms){
+  const now=ms/1000,w=bg.width,h=bg.height;bx.clearRect(0,0,w,h);
+  for(const f of fl){if(!RM){f.y+=f.v*.016;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}
+    bx.fillStyle=`rgba(255,246,225,${.16+f.r*.12})`;bx.beginPath();bx.arc((f.x+Math.sin(now*.4+f.p)*.01)*w,f.y*h,f.r*dpr,0,7);bx.fill()}
+  requestAnimationFrame(snow);
+}
+requestAnimationFrame(snow);
+}
+</script>
+
+</body>
+</html>
