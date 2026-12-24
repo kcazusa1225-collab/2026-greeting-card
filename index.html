@@ -187,6 +187,7 @@ button{font:600 15px "Noto Serif TC",serif;letter-spacing:.14em;padding:12px 26p
 button:hover{transform:translateY(-1px)}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .ghost{background:transparent;color:#f3d48e;box-shadow:inset 0 0 0 1.5px #e8b85c99}
+.plain{background:transparent;color:#e8b85cd0;box-shadow:none}
 .shot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:#070f1df2}
 .shot img{max-width:100%;max-height:72dvh;border-radius:12px;box-shadow:0 0 0 1px #e8b85c55}
 .shot p{margin:0;font-size:15px;letter-spacing:.12em;color:#f3d48e}
@@ -197,7 +198,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 <button id="go" type="button">洗牌，抽一張</button>
 <button id="save" type="button" class="ghost" hidden>收藏這張牌</button>
 <button id="turn" type="button" hidden>看背面的話</button>
-<button id="again" type="button" class="ghost" hidden>再抽一次</button>
+<button id="again" type="button" class="plain" hidden>再抽一次</button>
 </div>
 </div>
 
