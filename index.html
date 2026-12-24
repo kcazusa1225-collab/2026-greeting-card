@@ -316,7 +316,7 @@ const BACK=`<svg class="pat" viewBox="0 0 700 1200" aria-hidden="true">
 // ---------- table ----------
 const tb=document.getElementById('table'),hint=document.getElementById('hint');
 const go=document.getElementById('go'),turnB=document.getElementById('turn'),again=document.getElementById('again');
-const ltr=document.getElementById('ltr'),stash=document.getElementById('stash'),drawn=null;
+const ltr=document.getElementById('ltr'),stash=document.getElementById('stash'),drawn=null,msgT=document.getElementById('msg');
 const N=C.length,wait=ms=>new Promise(r=>setTimeout(r,ms));
 let els=[],order=[...Array(N).keys()],state='deck',W=300,pick=-1,busy=false,jit=[];
 
@@ -348,8 +348,10 @@ function place(){
 function layout(){
   const cw=tb.clientWidth;
   W=Math.max(190,Math.min(cw*.8,(innerHeight-210)*7/12,380));
-  tb.style.setProperty('--w',W+'px');tb.style.height=(W*12/7+20)+'px';place();
+  tb.style.setProperty('--w',W+'px');tb.style.height=(W*12/7+20)+'px';place();fitMsg();
 }
+function fitMsg(){if(pick<0)return;msgT.style.fontSize='';let f=parseFloat(getComputedStyle(msgT).fontSize);
+  while(msgT.scrollHeight>msgT.clientHeight+1&&f>9){f-=.5;msgT.style.fontSize=f+'px'}}
 new ResizeObserver(layout).observe(tb);layout();
 
 async function shuffle(){
@@ -374,7 +376,7 @@ function choose(i){
   els.forEach((e,j)=>{e.tabIndex=-1;if(j!==i)e.classList.add('gone')});
   place();hint.textContent='';
   setTimeout(()=>{el.classList.add('open');el.setAttribute('aria-label',`${c.zh}：${c.m.join('')}${c.b.join('')}`)},650);
-  setTimeout(()=>{el.querySelector('.bk').appendChild(ltr);el.classList.add('chosen')},1150);
+  setTimeout(()=>{el.querySelector('.bk').appendChild(ltr);el.classList.add('chosen');fitMsg()},1150);
   setTimeout(()=>{hint.textContent=`${NUM[order[i]]} · ${c.zh}`;turnB.hidden=again.hidden=saveB.hidden=false;turnB.textContent='看背面的話';busy=false;saved=render(c,order[i]);saved.catch(()=>{})},1700);
 }
 
@@ -395,7 +397,7 @@ const sw=(x,t,sp)=>[...t].reduce((a,k)=>a+x.measureText(k).width+sp,0);
 const sd=(x,t,p,y,sp)=>{for(const k of t){x.fillText(k,p,y);p+=x.measureText(k).width+sp}};
 async function render(c,i){
   const F={n:'700 36px Cinzel',z:'600 23px "Noto Serif TC"',e:`700 ${c.en.length>12?19:21}px Cinzel`,m:'500 23.8px "Noto Serif TC"',b:'600 26.6px "Noto Serif TC"',i:'italic 500 25.2px "Cormorant Garamond"'};
-  await Promise.all([[F.n,NUM[i]],[F.z,c.zh],[F.e,'· '+c.en],[F.m,c.m.join('')],[F.b,c.b.join('')],[F.i,c.e]].map(([f,t])=>document.fonts.load(f,t)));
+  await Promise.all([[F.n,NUM[i]],[F.z,c.zh],[F.e,'· '+c.en],[F.m,c.m.join('')],[F.b,c.b.join('')],[F.i,c.e],['500 15px "Noto Serif TC"','2026 · 梓']].map(([f,t])=>document.fonts.load(f,t)));
   let s=face(c,i);s=s.slice(0,s.indexOf('</svg>')).replace(/<text[\s\S]*?<\/text>/g,'').replace('<svg viewBox="0 0 700 1200" aria-hidden="true">','<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2400" viewBox="0 0 700 1200">'+DEFS)+'</svg>';
   const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await img.decode();
   const cv=document.createElement('canvas');cv.width=1400;cv.height=2400;const x=cv.getContext('2d');x.scale(2,2);x.drawImage(img,0,0,700,1200);
@@ -405,11 +407,12 @@ async function render(c,i){
   x.font=F.z;const wz=sw(x,c.zh,4);x.font=F.e;const en='· '+c.en,we=sw(x,en,2);let p=350-(wz+10+we)/2;
   x.fillStyle='#fbe7b4';x.font=F.z;sd(x,c.zh,p,624,4);x.font=F.e;sd(x,en,p+wz+10,624,2);
   const gap=25.2,rows=[...c.m.map(t=>[F.m,'#f6ead2c4',t,23.8*1.85]),[0,0,0,1,gap],...c.b.map((t,j)=>[F.b,'#f8e0a4',t,26.6*1.85,j?0:gap]),[F.i,'#e8b85cd0',c.e,25.2*1.35,gap]];
-  let y=660+(486-rows.reduce((a,r)=>a+r[3]+(r[4]||0),0))/2;x.textAlign='center';x.textBaseline='middle';
+  let y=650+(465-rows.reduce((a,r)=>a+r[3]+(r[4]||0),0))/2;x.textAlign='center';x.textBaseline='middle';
   for(const [f,col,t,h,pre] of rows){y+=pre||0;
     if(f){x.font=f;x.fillStyle=col;x.fillText(t,350,y+h/2)}
     else{const l=x.createLinearGradient(266,0,434,0);l.addColorStop(0,'#E8B85C00');l.addColorStop(.5,'#E8B85C');l.addColorStop(1,'#E8B85C00');x.fillStyle=l;x.fillRect(266,y,168,1.4)}
     y+=h}
+  x.font='500 15px "Noto Serif TC"';x.fillStyle='#e8b85c99';x.textBaseline='alphabetic';x.textAlign='left';const sig='2026 · 梓';sd(x,sig,350-sw(x,sig,3)/2,1156,3);
   const blob=await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(),'image/png'));
   return {blob,url:cv.toDataURL('image/png')};
 }
