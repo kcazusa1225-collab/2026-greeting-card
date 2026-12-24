@@ -155,7 +155,7 @@ header p{margin:8px 0 0;font-size:15px;color:#e8b85cc8;letter-spacing:.2em;paddi
 .fr{transform:rotateY(180deg)}
 .c.open .fr{animation:glow 2.6s ease-out .5s both}
 .f svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bless{position:absolute;left:6%;right:6%;top:55%;bottom:4.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.6cqw;text-align:center}
+.bless{position:absolute;left:6%;right:6%;top:55%;bottom:4.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5.2cqw;text-align:center}
 .bless p{margin:0;line-height:1.85}
 .bless .m{font-weight:500;font-size:3.4cqw;color:#f6ead2c4}
 .bless .sep{display:block;width:24cqw;height:1px;background:linear-gradient(90deg,transparent,#E8B85C,transparent)}
@@ -405,7 +405,7 @@ async function render(c,i){
   x.font=F.n;x.fillStyle=g;sd(x,NUM[i],350-sw(x,NUM[i],4)/2,104,4);
   x.font=F.z;const wz=sw(x,c.zh,4);x.font=F.e;const en='· '+c.en,we=sw(x,en,2);let p=350-(wz+10+we)/2;
   x.fillStyle='#fbe7b4';x.font=F.z;sd(x,c.zh,p,624,4);x.font=F.e;sd(x,en,p+wz+10,624,2);
-  const gap=25.2,rows=[...c.m.map(t=>[F.m,'#f6ead2c4',t,23.8*1.85]),[0,0,0,1,gap],...c.b.map((t,j)=>[F.b,'#f8e0a4',t,26.6*1.85,j?0:gap]),[F.i,'#e8b85cd0',c.e,25.2*1.35,gap]];
+  const gap=36.4,rows=[...c.m.map(t=>[F.m,'#f6ead2c4',t,23.8*1.85]),[0,0,0,1,gap],...c.b.map((t,j)=>[F.b,'#f8e0a4',t,26.6*1.85,j?0:gap]),[F.i,'#e8b85cd0',c.e,25.2*1.35,gap]];
   let y=650+(465-rows.reduce((a,r)=>a+r[3]+(r[4]||0),0))/2;x.textAlign='center';x.textBaseline='middle';
   for(const [f,col,t,h,pre] of rows){y+=pre||0;
     if(f){x.font=f;x.fillStyle=col;x.fillText(t,350,y+h/2)}
