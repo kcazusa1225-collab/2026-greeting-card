@@ -469,10 +469,11 @@ const imsg=document.getElementById('imsg'),ihint=document.getElementById('ihint'
 const gearsG=document.getElementById('gears'),keyG=document.getElementById('key'),figG=document.getElementById('fig'),notesG=document.getElementById('notes'),halo=document.getElementById('halo');
 function gearPath(r,n){const st=Math.PI*2/n,ri=r*.8;let p=[];for(let k=0;k<n;k++){const a=k*st;[[ri,-.36],[r,-.2],[r,.2],[ri,.36]].forEach(([rr,f])=>p.push(`${(Math.cos(a+f*st)*rr).toFixed(1)} ${(Math.sin(a+f*st)*rr).toFixed(1)}`))}
   return `<path d="M${p.join('L')}Z"/><circle r="${(r*.5).toFixed(1)}" fill="#0a1426"/><circle r="${(r*.42).toFixed(1)}" fill="none" stroke="#E8B85C" stroke-opacity=".5"/>${[0,1,2].map(k=>`<path d="M0 0L${(Math.cos(k*2.094)*r*.45).toFixed(1)} ${(Math.sin(k*2.094)*r*.45).toFixed(1)}" stroke="url(#g)" stroke-width="5"/>`).join('')}<circle r="${(r*.14).toFixed(1)}"/>`}
-// gears share one tooth pitch; partners sit at the summed pitch radii and are phased so teeth interlock
-const GE=(()=>{const R=n=>n*2.933,A={x:236,y:392,n:15,d:1,o:0};A.r=R(A.n);const out=[A];
-  for(const [n,ux,uy] of [[9,.351,-.936],[6,-.6,-.8]]){const r=R(n),dist=.9*(A.r+r),B={x:+(A.x+ux*dist).toFixed(1),y:+(A.y+uy*dist).toFixed(1),n,r,d:-A.d},
-    phi=Math.atan2(uy,ux),stA=Math.PI*2/A.n,stB=Math.PI*2/n,pA=((phi/stA)%1+1)%1;B.o=(phi+Math.PI-stB*(.5-pA))*57.2958;out.push(B)}
+// gears share one tooth pitch; each sits at the summed pitch radii from the gear it drives and is phased so teeth interlock
+const GE=(()=>{const R=n=>n*2.933,out=[{x:236,y:392,n:15,r:R(15),d:1,o:0}];
+  for(const [n,p,deg] of [[9,0,-69.4],[6,1,182]]){const A=out[p],r=R(n),dist=.9*(A.r+r),phi=deg*Math.PI/180,
+    stA=Math.PI*2/A.n,stB=Math.PI*2/n,pA=(((phi-A.o/57.2958)/stA)%1+1)%1;
+    out.push({x:+(A.x+Math.cos(phi)*dist).toFixed(1),y:+(A.y+Math.sin(phi)*dist).toFixed(1),n,r,d:-A.d,o:(phi+Math.PI-stB*(.5-pA))*57.2958})}
   return out})();
 gearsG.innerHTML=GE.map((q,i)=>`<g id="ge${i}" transform="translate(${q.x} ${q.y}) rotate(${q.o.toFixed(2)})">${gearPath(q.r,q.n)}</g>`).join('');
 const geEls=GE.map((q,i)=>document.getElementById('ge'+i));
