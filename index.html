@@ -469,8 +469,12 @@ const imsg=document.getElementById('imsg'),ihint=document.getElementById('ihint'
 const gearsG=document.getElementById('gears'),keyG=document.getElementById('key'),figG=document.getElementById('fig'),notesG=document.getElementById('notes'),halo=document.getElementById('halo');
 function gearPath(r,n){const st=Math.PI*2/n,ri=r*.8;let p=[];for(let k=0;k<n;k++){const a=k*st;[[ri,-.36],[r,-.2],[r,.2],[ri,.36]].forEach(([rr,f])=>p.push(`${(Math.cos(a+f*st)*rr).toFixed(1)} ${(Math.sin(a+f*st)*rr).toFixed(1)}`))}
   return `<path d="M${p.join('L')}Z"/><circle r="${(r*.5).toFixed(1)}" fill="#0a1426"/><circle r="${(r*.42).toFixed(1)}" fill="none" stroke="#E8B85C" stroke-opacity=".5"/>${[0,1,2].map(k=>`<path d="M0 0L${(Math.cos(k*2.094)*r*.45).toFixed(1)} ${(Math.sin(k*2.094)*r*.45).toFixed(1)}" stroke="url(#g)" stroke-width="5"/>`).join('')}<circle r="${(r*.14).toFixed(1)}"/>`}
-const GE=[{x:236,y:392,r:44,n:15,d:1},{x:260,y:328,r:26,n:9,d:-1},{x:212,y:330,r:16,n:7,d:1}];
-gearsG.innerHTML=GE.map((q,i)=>`<g id="ge${i}" transform="translate(${q.x} ${q.y})">${gearPath(q.r,q.n)}</g>`).join('');
+// gears share one tooth pitch; partners sit at the summed pitch radii and are phased so teeth interlock
+const GE=(()=>{const R=n=>n*2.933,A={x:236,y:392,n:15,d:1,o:0};A.r=R(A.n);const out=[A];
+  for(const [n,ux,uy] of [[9,.351,-.936],[6,-.6,-.8]]){const r=R(n),dist=.9*(A.r+r),B={x:+(A.x+ux*dist).toFixed(1),y:+(A.y+uy*dist).toFixed(1),n,r,d:-A.d},
+    phi=Math.atan2(uy,ux),stA=Math.PI*2/A.n,stB=Math.PI*2/n,pA=((phi/stA)%1+1)%1;B.o=(phi+Math.PI-stB*(.5-pA))*57.2958;out.push(B)}
+  return out})();
+gearsG.innerHTML=GE.map((q,i)=>`<g id="ge${i}" transform="translate(${q.x} ${q.y}) rotate(${q.o.toFixed(2)})">${gearPath(q.r,q.n)}</g>`).join('');
 const geEls=GE.map((q,i)=>document.getElementById('ge'+i));
 const SANTA=`<path d="M-17 -7C-17 -10 -5 -10 -4 -7L-3 -1C-3 2 -18 2 -18 -1Z" fill="#2a1a14"/><path d="M4 -7C5 -10 17 -10 17 -7L18 -1C18 2 3 2 3 -1Z" fill="#2a1a14"/>
 <path d="M-26 -6C-29 -26 -24 -50 -14 -64C-6 -68 6 -68 14 -64C24 -50 29 -26 26 -6C10 -2 -10 -2 -26 -6Z" fill="#C8372D" stroke="#8f2219" stroke-width="1"/>
@@ -584,7 +588,7 @@ function ibox(ms){
     if(tgt-figA<.01){figA=tgt;showDone()}
   }
   if(phase==='play'){figA+=speed*dt*Math.PI*.9;gA+=speed*dt*1.5}
-  geEls.forEach((e,i)=>{const q=GE[i];e.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${(q.d*gA*57.3*16/q.n).toFixed(2)})`)});
+  geEls.forEach((e,i)=>{const q=GE[i];e.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${(q.o+q.d*gA*57.3*16/q.n).toFixed(2)})`)});
   keyG.setAttribute('transform',`translate(538 356) scale(1 ${Math.cos(keyA).toFixed(3)})`);
   drawFig();mech(dt,phase==='play');
   halo.setAttribute('opacity',(phase==='done'?.9:speed*.6).toFixed(2));
